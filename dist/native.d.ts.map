@@ -1,0 +1,1 @@
+{"version":3,"file":"native.d.ts","sourceRoot":"","sources":["../src/native.ts"],"names":[],"mappings":"AAAA,mEAAmE;AAInE,MAAM,MAAM,aAAa,GAAG,SAAS,GAAG,QAAQ,GAAG,QAAQ,CAAC;AAE5D,QAAA,IAAI,MAAM,EAAE,GAAG,CAAC;AAiBhB,gFAAgF;AAChF,wBAAgB,gBAAgB,IAAI,aAAa,GAAG,SAAS,CAE5D;AAED,OAAO,EAAE,MAAM,EAAE,CAAC"}

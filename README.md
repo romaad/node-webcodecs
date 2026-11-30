@@ -23,44 +23,11 @@ Native WebCodecs API implementation for Node.js, using FFmpeg for encoding and d
 - **Backpressure support** - `encodeQueueSize`, `decodeQueueSize`, and `dequeue` events
 - **TypeScript support** - Full type definitions included
 
-## Requirements
+## Source build requirements
 
-- Node.js 18+
-- No system dependencies on **linux-x64**, **linux-arm64**, and **macOS arm64** — see below
+This distribution compiles the patched native addon at install time. Install Node.js 18 or newer, CMake 3.15 or newer, a C++17 compiler, and pkg-config. Provide FFmpeg 6.1 or newer development headers and libraries for libavcodec, libavutil, libswscale and libswresample. On Debian or Ubuntu these are available as the corresponding `-dev` packages. On macOS they are available through Homebrew's `ffmpeg` formula. Set `PKG_CONFIG_PATH` if these libraries are installed in a user prefix. Keep the matching shared libraries available at runtime.
 
-The loader resolves a native binding in this order:
-
-1. **Dynamic prebuild** — links your system FFmpeg (all codecs your FFmpeg has, including GPL ones like x264/x265). Requires FFmpeg runtime libraries whose major version matches the prebuild: FFmpeg 6.x on Linux (e.g. Ubuntu 24.04), current Homebrew FFmpeg on macOS.
-2. **Static prebuild** — a statically-linked, LGPL-only FFmpeg shipped as a platform-specific `@node-webcodecs/static-*` optional dependency (~15 MB, only your platform is downloaded). Zero system dependencies: works in any Docker base image, Lambda, Fly, etc. H.264 encode uses openh264, AV1 encode uses SVT-AV1, AV1 decode uses dav1d. No GPL components, so **software HEVC encode is unavailable** (hardware HEVC encode still works where present).
-3. **Source build** — `cmake-js` compiles against your FFmpeg dev headers. Requires `cmake`, `pkg-config`, a C++ compiler, and FFmpeg dev packages.
-
-Set `NODE_WEBCODECS_FORCE=dynamic|static|source` to pin a specific variant (both at install time and at runtime), and call `getNativeVariant()` to see which one loaded.
-
-### Installing Dependencies
-
-Only needed for the dynamic prebuild (preferred when present) or source builds — installs with none of this work via the static prebuild.
-
-**macOS (Homebrew):**
-```bash
-brew install ffmpeg
-
-# Ensure Homebrew is in your PATH (add to ~/.zshrc or ~/.bashrc)
-export PATH="/opt/homebrew/bin:$PATH"
-```
-
-**Ubuntu/Debian:**
-```bash
-sudo apt-get install libavcodec-dev libavutil-dev libswscale-dev libswresample-dev
-```
-
-**Windows (builds from source):**
-Install FFmpeg and add to PATH, or use vcpkg. Ensure `pkg-config` and a C++ compiler are available.
-
-## Installation
-
-```bash
-npm install node-webcodecs
-```
+Install the GitHub tarball for the desired full commit SHA. Allow the `node-webcodecs` dependency install script if your package manager requires explicit build approval. The GitHub archive ships JavaScript and type declarations, so consumers do not need TypeScript build tools. It has no bundled native binaries and the loader only opens the addon built in this package directory.
 
 ## Quick Start
 
